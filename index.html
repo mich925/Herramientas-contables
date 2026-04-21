@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plataforma de contaduría pública, finanzas y fiscalidad para estudiantes, profesores y contribuyentes." />
+  <title>Contaduría & Finanzas | Plataforma Educativa Profesional</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📊 Contaduría & Finanzas</div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="#resources">Módulos</a>
+      <a href="#features">Características</a>
+      <a href="#assistant" class="chat-link">💬 Asistente</a>
+      <a href="pages/contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <!-- HERO SECTION MEJORADO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">✨ Plataforma educativa integral</p>
+        <h1>Tu herramienta completa en Contabilidad, Finanzas y Fiscalidad</h1>
+        <p>La plataforma especializada para estudiantes que quieren dominar contabilidad, profesores que necesitan herramientas didácticas, y contribuyentes que buscan claridad fiscal. Todo en un solo lugar, con asistencia inteligente.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="stats-card">
+          <h2>🎯 Tu progreso importa</h2>
+          <p>Acceso inmediato a herramientas profesionales que te ayudarán a aprender, enseñar o cumplir tus obligaciones.</p>
+          <div class="stat-grid">
+            <div>
+              <strong>12+</strong>
+              <span>Herramientas</span>
+            </div>
+            <div>
+              <strong>3</strong>
+              <span>Módulos</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>Disponible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE MÓDULOS PRINCIPALES - UN PUNTO DE ENTRADA ÚNICO -->
+    <section class="feature-cards" id="resources">
+      <article>
+        <h3>👨‍🎓 Estudiante</h3>
+        <p>Aprende contabilidad con ejercicios prácticos, tests interactivos y simuladores en un dashboard organizado.</p>
+        <a href="login.html?role=estudiante" class="primary-button" style="display:inline-block; margin-top: 1rem; padding: 0.8rem 1.4rem; font-size: 0.95rem;">Acceder →</a>
+      </article>
+      <article>
+        <h3>👨‍🏫 Profesor</h3>
+        <p>Crea exámenes, diapositivas y accede a recursos educativos profesionales en tu panel de herramientas.</p>
+        <a href="login.html?role=profesor" class="primary-button" style="display:inline-block; margin-top: 1rem; padding: 0.8rem 1.4rem; font-size: 0.95rem;">Acceder →</a>
+      </article>
+      <article>
+        <h3>💼 Contribuyente</h3>
+        <p>Guías fiscales, simulador de impuestos y respuestas a tus dudas sobre obligaciones y declaraciones.</p>
+        <a href="login.html?role=contribuyente" class="primary-button" style="display:inline-block; margin-top: 1rem; padding: 0.8rem 1.4rem; font-size: 0.95rem;">Acceder →</a>
+      </article>
+    </section>
+
+    <!-- SECCIÓN DE CARACTERÍSTICAS DESTACADAS -->
+    <section class="details-grid" id="features">
+      <div>
+        <h2>🎨 Diseño Moderno & Profesional</h2>
+        <p>Interfaz limpia y elegante que se adapta a todos los dispositivos. Navegación intuitiva para aprender sin distracciones.</p>
+      </div>
+      <div>
+        <h2>🤖 Asistente Inteligente</h2>
+        <p>Chatbot especializado en contabilidad que responde tus dudas al instante. Soporte disponible cuando más lo necesites.</p>
+      </div>
+      <div>
+        <h2>📈 Herramientas Prácticas</h2>
+        <p>Simuladores, calculadoras, generadores y ejercicios interactivos que transforman el aprendizaje en acción.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PANEL DE ASISTENTE MEJORADO -->
+  <section class="assistant-panel" id="assistant">
+    <h2>💬 ¿Tienes alguna pregunta?</h2>
+    <p>Nuestro asistente inteligente está listo para ayudarte con dudas sobre contabilidad, impuestos, prácticas y más.</p>
+    <button class="primary-button chat-link">Abrir Asistente 🚀</button>
+  </section>
+
+  <footer class="site-footer">
+    <p>🏛️ Plataforma integral de Contaduría Pública y Finanzas | Herramienta educativa profesional © 2024</p>
+  </footer>
+
+  <!-- CHAT WIDGET FLOTANTE MEJORADO -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+      <span>💬 Asistente Inteligente</span>
+      <button id="closeChat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="assistant-message">¡Hola! 👋 Soy tu asistente especializado en contabilidad, finanzas y fiscalidad. Pregunta sobre cualquier tema: conceptos, impuestos, prácticas, o recursos.</div>
+    </div>
+    <form id="assistantForm" class="chat-form">
+      <input type="text" id="assistantInput" placeholder="Escribe tu pregunta..." autocomplete="off" />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

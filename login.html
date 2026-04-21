@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acceso | Contaduría & Finanzas</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .login-container {
+      max-width: 400px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: var(--bg);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+    }
+    .login-container h2 {
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 2rem;
+    }
+    .login-container form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .login-container label {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .login-container input, .login-container select {
+      padding: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .login-container input:focus, .login-container select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .login-container button {
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .login-container button:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .back-link {
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .back-link a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📊 Contaduría & Finanzas</div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="#assistant" class="chat-link">💬 Asistente</a>
+      <a href="pages/contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <div class="login-container">
+      <h2>🔐 Acceso a la Plataforma</h2>
+      
+      <!-- FORMULARIO DE LOGIN MEJORADO -->
+      <form id="loginForm">
+        <label for="name">Nombre de Perfil</label>
+        <input type="text" id="name" placeholder="Tu nombre completo" required />
+
+        <label for="email">Correo Electrónico</label>
+        <input type="email" id="email" placeholder="tu@email.com" required />
+
+        <label for="role">Tipo de Usuario</label>
+        <select id="role" required>
+          <option value="">Selecciona tu rol</option>
+          <option value="estudiante">👨‍🎓 Estudiante</option>
+          <option value="profesor">👨‍🏫 Profesor</option>
+          <option value="contribuyente">💼 Contribuyente</option>
+        </select>
+
+        <!-- SELECTOR DE AVATAR -->
+        <div>
+          <label>Elige tu Avatar</label>
+          <div id="avatarSelector" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin: 0.5rem 0;">
+            <!-- Se llenará dinámicamente con JS -->
+          </div>
+          <input type="hidden" id="selectedAvatar" value="0" />
+          <small style="color: var(--text-muted);">Selecciona tu avatar favorito (puedes cambiarlo después)</small>
+        </div>
+
+        <button type="submit">🚀 Ingresar</button>
+      </form>
+      <div class="back-link">
+        <a href="index.html">← Volver al Inicio</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- CHAT WIDGET -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+      <span>💬 Asistente Inteligente</span>
+      <button id="closeChat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="assistant-message">¡Hola! 👋 Soy tu asistente especializado en contabilidad. ¿En qué puedo ayudarte antes de acceder?</div>
+    </div>
+    <form id="assistantForm" class="chat-form">
+      <input type="text" id="assistantInput" placeholder="Pregunta aquí..." autocomplete="off" />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Llenar selector de avatares
+    function initializeAvatarSelector() {
+      const selector = document.getElementById('avatarSelector');
+      const hiddenInput = document.getElementById('selectedAvatar');
+      
+      AVAILABLE_AVATARS.forEach((avatar, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.title = avatar.name;
+        button.style.cssText = `
+          padding: 1rem;
+          background: var(--bg-subtle);
+          border: 2px solid var(--border);
+          border-radius: 10px;
+          cursor: pointer;
+          font-size: 2rem;
+          transition: all 0.3s ease;
+        `;
+        button.textContent = avatar.emoji;
+        
+        // Seleccionar por defecto el primero
+        if (index === 0) {
+          button.style.borderColor = 'var(--primary)';
+          button.style.backgroundColor = 'var(--primary-light)';
+        }
+        
+        button.addEventListener('click', () => {
+          // Remover selección anterior
+          document.querySelectorAll('#avatarSelector button').forEach(btn => {
+            btn.style.borderColor = 'var(--border)';
+            btn.style.backgroundColor = 'var(--bg-subtle)';
+          });
+          
+          // Aplicar selección nueva
+          button.style.borderColor = 'var(--primary)';
+          button.style.backgroundColor = 'var(--primary-light)';
+          hiddenInput.value = index;
+        });
+        
+        selector.appendChild(button);
+      });
+    }
+
+    // Obtener rol de URL si existe
+    const urlParams = new URLSearchParams(window.location.search);
+    const selectedRole = urlParams.get('role');
+    if (selectedRole) {
+      document.getElementById('role').value = selectedRole;
+    }
+
+    // Manejar login con el nuevo sistema auth
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const role = document.getElementById('role').value;
+      const avatarIndex = parseInt(document.getElementById('selectedAvatar').value);
+      
+      // Validación
+      if (!name || !email || !role) {
+        showNotification('Por favor completa todos los campos.', 'error');
+        return;
+      }
+      
+      if (!email.includes('@')) {
+        showNotification('Ingresa un correo electrónico válido.', 'error');
+        return;
+      }
+      
+      // Usar el nuevo sistema de autenticación
+      const avatar = AVAILABLE_AVATARS[avatarIndex];
+      const user = auth.login(email, role, name, avatar);
+      
+      // Mostrar feedback
+      showNotification(`¡Bienvenido ${name}! Redirigiendo...`, 'success');
+      
+      // Redirigir al dashboard correspondiente después de un corto delay
+      setTimeout(() => {
+        let redirectUrl = 'pages/';
+        switch(role) {
+          case 'estudiante':
+            redirectUrl += 'estudiante.html';
+            break;
+          case 'profesor':
+            redirectUrl += 'profesor.html';
+            break;
+          case 'contribuyente':
+            redirectUrl += 'contribuyente.html';
+            break;
+        }
+        window.location.href = redirectUrl;
+      }, 500);
+    });
+
+    // Función para mostrar notificaciones
+    function showNotification(message, type = 'info') {
+      // Crear o reutilizar contenedor de notificación
+      let notificationEl = document.getElementById('notification');
+      if (!notificationEl) {
+        notificationEl = document.createElement('div');
+        notificationEl.id = 'notification';
+        notificationEl.style.cssText = `
+          position: fixed;
+          top: 1rem;
+          right: 1rem;
+          padding: 1rem 1.5rem;
+          border-radius: 10px;
+          font-weight: 600;
+          max-width: 300px;
+          animation: slideIn 0.3s ease-out;
+          z-index: 1000;
+        `;
+        document.body.appendChild(notificationEl);
+      }
+
+      // Establecer tipo
+      notificationEl.className = 'notification ' + type;
+      notificationEl.textContent = message;
+      notificationEl.style.background = type === 'error' ? '#fee' : type === 'success' ? '#efe' : '#eef';
+      notificationEl.style.color = type === 'error' ? '#c33' : type === 'success' ? '#3c3' : '#33c';
+      notificationEl.style.borderLeft = '4px solid ' + (type === 'error' ? '#c33' : type === 'success' ? '#3c3' : '#33c');
+      notificationEl.style.display = 'block';
+
+      // Auto-hide después de 3 segundos
+      setTimeout(() => {
+        notificationEl.style.display = 'none';
+      }, 3000);
+    }
+
+    // Funciones del chat (igual que main.js)
+    function openChat() {
+      const widget = document.getElementById('chatWidget');
+      if (widget) {
+        widget.style.display = 'flex';
+        setTimeout(() => {
+          const input = document.getElementById('assistantInput');
+          if (input) input.focus();
+        }, 100);
+      }
+    }
+
+    function closeChat() {
+      const widget = document.getElementById('chatWidget');
+      if (widget) widget.style.display = 'none';
+    }
+
+    function addAssistantMessage(text) {
+      const chatBody = document.getElementById('chatBody');
+      if (!chatBody) return;
+      
+      const message = document.createElement('div');
+      message.className = 'assistant-message';
+      message.textContent = text;
+      message.style.animation = 'fadeInUp 0.3s ease-out';
+      chatBody.appendChild(message);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function addUserMessage(text) {
+      const chatBody = document.getElementById('chatBody');
+      if (!chatBody) return;
+      
+      const message = document.createElement('div');
+      message.className = 'user-message';
+      message.textContent = text;
+      message.style.animation = 'fadeInUp 0.3s ease-out';
+      chatBody.appendChild(message);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function getAssistantAnswer(question) {
+      const text = question.toLowerCase().trim();
+      
+      if (text.includes('hola') || text.includes('ey') || text.includes('hi')) {
+        return '¡Hola! 👋 Soy tu asistente especializado en contabilidad. ¿Listo para acceder a la plataforma?';
+      }
+      
+      return '🤔 Para preguntas específicas, accede a tu dashboard. ¿Necesitas ayuda con el login?';
+    }
+
+    // Inicialización
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeAvatarSelector();
+
+      document.querySelectorAll('.chat-link').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          openChat();
+        });
+      });
+
+      document.getElementById('closeChat').addEventListener('click', e => {
+        e.preventDefault();
+        closeChat();
+      });
+
+      document.getElementById('assistantForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('assistantInput');
+        if (!input || !input.value.trim()) return;
+        
+        const text = input.value.trim();
+        addUserMessage(text);
+        
+        setTimeout(() => {
+          addAssistantMessage(getAssistantAnswer(text));
+        }, 300 + Math.random() * 200);
+        
+        input.value = '';
+      });
+    });
+  </script>
+</body>
+</html>
