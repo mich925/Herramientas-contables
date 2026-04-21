@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profesor | Herramientas Didácticas & Recursos</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📊 Contaduría & Finanzas</div>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="profesor.html">Profesor</a>
+      <a href="#assistant" class="chat-link">💬 Asistente</a>
+      <a href="../pages/contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- PERFIL DE USUARIO -->
+  <div id="userProfile" style="background: var(--primary-light); padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: none;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <strong id="userEmail"></strong> | 👨‍🏫 Profesor
+      </div>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <div id="activityStats">
+          <span>📊 Exámenes creados: <strong id="examsCreated">0</strong></span>
+          <span>🎤 Diapositivas: <strong id="slidesCreated">0</strong></span>
+        </div>
+        <button id="logoutBtn" style="background: var(--accent); color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Cerrar Sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-shell">
+    <!-- HERO SECTION -->
+    <section class="page-hero">
+      <div>
+        <p class="eyebrow">👨‍🏫 Módulo Profesor</p>
+        <h1>Tu Panel de Herramientas Educativas</h1>
+        <p>Accede a todas las herramientas necesarias para criar exámenes, presentaciones y recursos profesionales. Todo en un solo lugar, fácil de usar.</p>
+      </div>
+    </section>
+
+    <!-- DASHBOARD DE HERRAMIENTAS -->
+    <section class="dashboard-menu">
+      <h2 style="text-align: center; margin-bottom: 2rem;">⚙️ Elige una herramienta</h2>
+      
+      <div class="tools-grid">
+        <!-- Herramienta 1: Generador de Exámenes -->
+        <div class="tool-card" data-tool="exam">
+          <div class="tool-icon">📝</div>
+          <h3>Generador de Exámenes</h3>
+          <p>Crea exámenes personalizados automáticamente. Especifica tema y tipo de pregunta.</p>
+          <button class="primary-button" onclick="showTool('exam')">Crear Examen →</button>
+        </div>
+
+        <!-- Herramienta 2: Generador de Diapositivas -->
+        <div class="tool-card" data-tool="slide">
+          <div class="tool-icon">🎤</div>
+          <h3>Generador de Diapositivas</h3>
+          <p>Genera presentaciones automáticas con contenido estructurado por tema.</p>
+          <button class="primary-button" onclick="showTool('slide')">Crear Presentación →</button>
+        </div>
+
+        <!-- Herramienta 3: Banco de Preguntas -->
+        <div class="tool-card" data-tool="questions">
+          <div class="tool-icon">❓</div>
+          <h3>Banco de Preguntas</h3>
+          <p>Accede a un repositorio completo de preguntas sobre contabilidad, impuestos y más.</p>
+          <button class="primary-button" onclick="showTool('questions')">Ver Banco →</button>
+        </div>
+
+        <!-- Herramienta 4: Biblioteca de Recursos -->
+        <div class="tool-card" data-tool="library">
+          <div class="tool-icon">📚</div>
+          <h3>Biblioteca de Recursos</h3>
+          <p>Diapositivas, ejercicios, casos reales y materiales listos para usar en clase.</p>
+          <button class="primary-button" onclick="showTool('library')">Explorar →</button>
+        </div>
+
+        <!-- Herramienta 5: Dashboard de Actividad -->
+        <div class="tool-card" data-tool="stats">
+          <div class="tool-icon">📊</div>
+          <h3>Mi Actividad</h3>
+          <p>Visualiza estadísticas: exámenes creados, estudiantes activos, resultados.</p>
+          <button class="primary-button" onclick="showTool('stats')">Ver Estadísticas →</button>
+        </div>
+
+        <!-- Herramienta 6: Evaluación de Estudiantes -->
+        <div class="tool-card" data-tool="grading">
+          <div class="tool-icon">✅</div>
+          <h3>Calificaciones</h3>
+          <p>Gestiona las evaluaciones y calificaciones de tus estudiantes en un panel.</p>
+          <button class="primary-button" onclick="showTool('grading')">Gestionar →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DINÁMICA -->
+    <div id="tool-container" style="display: none;"></div>
+
+    <!-- HERRAMIENTA 1: GENERADOR DE EXÁMENES -->
+    <section class="module-card" id="exam-tool" style="display: none;">
+      <h2>📝 Generador de Exámenes</h2>
+      <p>Crea exámenes personalizados en minutos. El sistema generará preguntas automáticamente según el tema.</p>
+      <form id="examGeneratorForm" class="resource-form">
+        <label>
+          <strong>📚 Título del Examen</strong>
+          <input type="text" id="examTitle" placeholder="Ej: Examen Parcial - Balance General" />
+        </label>
+        <label>
+          <strong>❓ Tipo de Preguntas</strong>
+          <select id="questionType">
+            <option value="multiple">Opción Múltiple</option>
+            <option value="corta">Respuesta Corta</option>
+            <option value="verdadero">Verdadero/Falso</option>
+            <option value="desarrollo">Desarrollo</option>
+          </select>
+        </label>
+        <label>
+          <strong>🎯 Tema o Descripción</strong>
+          <input type="text" id="examDescription" placeholder="Ej: Balance General, Impuestos, Contabilidad Básica" />
+        </label>
+        <button type="submit" class="primary-button">✨ Generar Examen</button>
+        <button type="button" class="secondary-button" onclick="hideTool('exam')" style="margin-left: 1rem;">← Panel de Herramientas</button>
+      </form>
+      <div class="result-box" id="examResult"></div>
+    </section>
+
+    <!-- HERRAMIENTA 2: GENERADOR DE DIAPOSITIVAS -->
+    <section class="module-card" id="slide-tool" style="display: none;">
+      <h2>🎤 Generador de Diapositivas</h2>
+      <p>Ingresa un tema y el sistema generará una presentación estructurada y profesional.</p>
+      <form id="slideGeneratorForm" class="resource-form">
+        <label>
+          <strong>🎯 Tema de la Presentación</strong>
+          <input type="text" id="slideTopic" placeholder="Ej: Estados Financieros, Impuestos, Balance General" />
+        </label>
+        <label>
+          <strong>📊 Número de Diapositivas</strong>
+          <input type="number" id="slideCount" min="2" max="15" value="7" />
+        </label>
+        <button type="submit" class="primary-button">🚀 Generar Presentación</button>
+        <button type="button" class="secondary-button" onclick="hideTool('slide')" style="margin-left: 1rem;">← Panel de Herramientas</button>
+      </form>
+      <div class="result-box" id="slideResult"></div>
+    </section>
+
+    <!-- HERRAMIENTA 3: BANCO DE PREGUNTAS -->
+    <section class="module-card" id="questions-tool" style="display: none;">
+      <h2>❓ Banco de Preguntas</h2>
+      <p>Repositorio de preguntas clasificadas por tema. Descarga y personaliza según necesites.</p>
+      <div class="resource-grid">
+        <article>
+          <h3>📋 Balance General</h3>
+          <p>15 preguntas sobre ecuación contable, clasificación de cuentas y estructura de balance.</p>
+          <button class="secondary-button" onclick="alert('Descargado: Balance_General_Questions.pdf')">⬇️ Descargar</button>
+        </article>
+        <article>
+          <h3>💰 Impuestos</h3>
+          <p>20 preguntas sobre IVA, ISR, gastos deducibles y obligaciones fiscales.</p>
+          <button class="secondary-button" onclick="alert('Descargado: Impuestos_Questions.pdf')">⬇️ Descargar</button>
+        </article>
+        <article>
+          <h3>🧾 Facturación</h3>
+          <p>10 preguntas sobre facturación, CFDI, RFC y documentos fiscales.</p>
+          <button class="secondary-button" onclick="alert('Descargado: Facturacion_Questions.pdf')">⬇️ Descargar</button>
+        </article>
+        <article>
+          <h3>📈 Estados Financieros</h3>
+          <p>12 preguntas sobre balance, estado de resultados, flujo de efectivo.</p>
+          <button class="secondary-button" onclick="alert('Descargado: EstadosFinancieros_Questions.pdf')">⬇️ Descargar</button>
+        </article>
+      </div>
+      <button type="button" class="secondary-button" onclick="hideTool('questions')" style="margin-top: 1.5rem;">← Panel de Herramientas</button>
+    </section>
+
+    <!-- HERRAMIENTA 4: BIBLIOTECA DE RECURSOS -->
+    <section class="module-card" id="library-tool" style="display: none;">
+      <h2>📚 Biblioteca de Recursos</h2>
+      <p>Accede a materiales profesionales listos para usar en clase.</p>
+      <div class="resource-grid">
+        <article>
+          <h3>✨ Diapositivas Profesionales</h3>
+          <p>Pack de presentaciones sobre contabilidad básica, estados financieros, impuestos y auditoría.</p>
+          <button class="secondary-button" onclick="alert('Descargado: Diapositivas_Profesionales.zip')">⬇️ Descargar Todo</button>
+        </article>
+        <article>
+          <h3>🎮 Ejercicios Prácticos</h3>
+          <p>Balance general, clasificación de cuentas, cálculo de impuestos y casos complejos.</p>
+          <button class="secondary-button" onclick="alert('Descargado: Ejercicios_Practicos.pdf')">⬇️ Descargar</button>
+        </article>
+        <article>
+          <h3>🏢 Casos Reales</h3>
+          <p>Ejemplos de resolución paso a paso de situaciones contables y fiscales reales.</p>
+          <button class="secondary-button" onclick="alert('Descargado: Casos_Reales_Resueltos.pdf')">⬇️ Descargar</button>
+        </article>
+        <article>
+          <h3>📋 Plantillas y Formatos</h3>
+          <p>Pólizas, balances, estados de resultados editables y listos para usar.</p>
+          <button class="secondary-button" onclick="alert('Descargado: Plantillas_Editables.zip')">⬇️ Descargar</button>
+        </article>
+      </div>
+      <button type="button" class="secondary-button" onclick="hideTool('library')" style="margin-top: 1.5rem;">← Panel de Herramientas</button>
+    </section>
+
+    <!-- HERRAMIENTA 5: ESTADÍSTICAS -->
+    <section class="module-card" id="stats-tool" style="display: none;">
+      <h2>📊 Mi Actividad</h2>
+      <p>Visualiza tu actividad y productividad en la plataforma.</p>
+      
+      <div class="progress-grid">
+        <div class="progress-card">
+          <h3>📝 Exámenes Creados</h3>
+          <p><strong style="font-size: 1.8rem; color: var(--primary);">12</strong></p>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Este semestre</p>
+        </div>
+        <div class="progress-card">
+          <h3>🎤 Presentaciones</h3>
+          <p><strong style="font-size: 1.8rem; color: var(--success);">8</strong></p>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Generadas</p>
+        </div>
+        <div class="progress-card">
+          <h3>👥 Estudiantes</h3>
+          <p><strong style="font-size: 1.8rem; color: var(--accent);">45</strong></p>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Activos hoy</p>
+        </div>
+        <div class="progress-card">
+          <h3>⭐ Rating</h3>
+          <p><strong style="font-size: 1.8rem; color: #f59e0b;">4.8</strong></p>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">De 5 estrellas</p>
+        </div>
+      </div>
+
+      <button type="button" class="secondary-button" onclick="hideTool('stats')" style="margin-top: 1.5rem;">← Panel de Herramientas</button>
+    </section>
+
+    <!-- HERRAMIENTA 6: CALIFICACIONES -->
+    <section class="module-card" id="grading-tool" style="display: none;">
+      <h2>✅ Gestión de Calificaciones</h2>
+      <p>Panel para ver y gestionar las evaluaciones de tus estudiantes.</p>
+      
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0;">
+          <thead>
+            <tr style="background: var(--primary); color: white;">
+              <th style="padding: 1rem; text-align: left; border: 1px solid var(--border);">Estudiante</th>
+              <th style="padding: 1rem; text-align: center; border: 1px solid var(--border);">Test 1</th>
+              <th style="padding: 1rem; text-align: center; border: 1px solid var(--border);">Test 2</th>
+              <th style="padding: 1rem; text-align: center; border: 1px solid var(--border);">Ejercicios</th>
+              <th style="padding: 1rem; text-align: center; border: 1px solid var(--border);">Promedio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 1rem; border: 1px solid var(--border);">María Rodríguez</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border);">95</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border);">98</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border);">92</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border); font-weight: bold; color: var(--success);">95%</td>
+            </tr>
+            <tr style="background: var(--bg-subtle);">
+              <td style="padding: 1rem; border: 1px solid var(--border);">Carlos Pérez</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border);">88</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border);">92</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border);">90</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border); font-weight: bold; color: var(--success);">90%</td>
+            </tr>
+            <tr>
+              <td style="padding: 1rem; border: 1px solid var(--border);">Ana Gómez</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border);">82</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border);">88</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border);">86</td>
+              <td style="padding: 1rem; text-align: center; border: 1px solid var(--border); font-weight: bold; color: #f59e0b);">85%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <button type="button" class="secondary-button" onclick="hideTool('grading')" style="margin-top: 1.5rem;">← Panel de Herramientas</button>
+    </section>
+
+  </main>
+
+  <!-- CHAT WIDGET -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+      <span>💬 Asistente Docente</span>
+      <button id="closeChat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="assistant-message">¡Hola profesor! 👋 Puedo ayudarte a crear materiales didácticos, generar evaluaciones y preparar tus clases de forma más eficiente.</div>
+    </div>
+    <form id="assistantForm" class="chat-form">
+      <input type="text" id="assistantInput" placeholder="¿Qué necesitas crear?" autocomplete="off" />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <script>
+    // Verificar login
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user || user.role !== 'profesor') {
+      window.location.href = '../login.html?role=profesor';
+    } else {
+      // Mostrar perfil
+      document.getElementById('userProfile').style.display = 'block';
+      document.getElementById('userEmail').textContent = user.email;
+      
+      // Cargar estadísticas
+      const stats = JSON.parse(localStorage.getItem('professorStats') || '{}');
+      document.getElementById('examsCreated').textContent = stats.exams || 0;
+      document.getElementById('slidesCreated').textContent = stats.slides || 0;
+      
+      // Logout
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('user');
+        window.location.href = '../index.html';
+      });
+    }
+  </script>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

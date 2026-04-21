@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contribuyente | Guías Fiscales & Simuladores</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📊 Contaduría & Finanzas</div>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="contribuyente.html">Contribuyente</a>
+      <a href="#assistant" class="chat-link">💬 Asistente</a>
+      <a href="../pages/contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <!-- HERO SECTION -->
+    <section class="page-hero">
+      <div>
+        <p class="eyebrow">💼 Centro para Contribuyentes</p>
+        <h1>Tu Panel de Herramientas Fiscales</h1>
+        <p>Conoce tus obligaciones, calcula tus impuestos y resuelve dudas frecuentes. Herramientas prácticas y actualizadas para contribuyentes.</p>
+      </div>
+    </section>
+
+    <!-- DASHBOARD DE HERRAMIENTAS -->
+    <section class="dashboard-menu">
+      <h2 style="text-align: center; margin-bottom: 2rem;">⚙️ Elige una herramienta</h2>
+      
+      <div class="tools-grid">
+        <!-- Herramienta 1: Guía de Impuestos -->
+        <div class="tool-card" data-tool="guide">
+          <div class="tool-icon">📖</div>
+          <h3>Guía Completa de Impuestos</h3>
+          <p>Aprende sobre IVA, ISR, impuestos estatales y todo lo que debes saber como contribuyente.</p>
+          <button class="primary-button" onclick="showTool('guide')">Leer Guía →</button>
+        </div>
+
+        <!-- Herramienta 2: Simulador Fiscal -->
+        <div class="tool-card" data-tool="simulator">
+          <div class="tool-icon">🧮</div>
+          <h3>Simulador Fiscal</h3>
+          <p>Calcula el ISR que debes pagar basado en tus ingresos. Incluye deducciones y regímenes.</p>
+          <button class="primary-button" onclick="showTool('simulator')">Calcular ISR →</button>
+        </div>
+
+        <!-- Herramienta 3: Preguntas Frecuentes -->
+        <div class="tool-card" data-tool="faq">
+          <div class="tool-icon">❓</div>
+          <h3>Preguntas Frecuentes</h3>
+          <p>Respuestas rápidas a las dudas más comunes sobre obligaciones y derechos fiscales.</p>
+          <button class="primary-button" onclick="showTool('faq')">Ver FAQ →</button>
+        </div>
+
+        <!-- Herramienta 4: Calculadora de Obligaciones -->
+        <div class="tool-card" data-tool="obligations">
+          <div class="tool-icon">📋</div>
+          <h3>Mis Obligaciones</h3>
+          <p>Descubre qué obligaciones fiscales tienes según tu tipo de actividad y registro.</p>
+          <button class="primary-button" onclick="showTool('obligations')">Ver Obligaciones →</button>
+        </div>
+
+        <!-- Herramienta 5: Consejos Fiscales -->
+        <div class="tool-card" data-tool="tips">
+          <div class="tool-icon">💡</div>
+          <h3>Tips y Estrategias</h3>
+          <p>Consejos prácticos para optimizar tu carga fiscal legalmente y cumplir a tiempo.</p>
+          <button class="primary-button" onclick="showTool('tips')">Leer Tips →</button>
+        </div>
+
+        <!-- Herramienta 6: Calendario Fiscal -->
+        <div class="tool-card" data-tool="calendar">
+          <div class="tool-icon">📅</div>
+          <h3>Calendario Fiscal</h3>
+          <p>Fechas importantes de declaraciones, pagos y trámites fiscales para este año.</p>
+          <button class="primary-button" onclick="showTool('calendar')">Ver Calendario →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERRAMIENTA 1: GUÍA DE IMPUESTOS -->
+    <section class="module-card" id="guide-tool" style="display: none;">
+      <h2>📖 Guía Completa de Impuestos en México</h2>
+      <p>Todo lo que necesitas saber sobre tus obligaciones fiscales como contribuyente.</p>
+
+      <div style="background: var(--bg-subtle); padding: 1.5rem; border-radius: 0.5rem; margin: 1.5rem 0; border-left: 4px solid var(--primary);">
+        <h3 style="margin-top: 0;">📌 IVA (Impuesto al Valor Agregado)</h3>
+        <p><strong>¿Qué es?</strong> Es un impuesto al consumo del 16% que se aplica a la mayoría de bienes y servicios.</p>
+        <p><strong>¿Quién lo paga?</strong> Los consumidores finales. Los empresarios lo trasladan pero pueden deducirlo.</p>
+        <p><strong>Período:</strong> Se declara mensualmente o trimestralmente según el régimen.</p>
+      </div>
+
+      <div style="background: var(--bg-subtle); padding: 1.5rem; border-radius: 0.5rem; margin: 1.5rem 0; border-left: 4px solid var(--success);">
+        <h3 style="margin-top: 0;">📌 ISR (Impuesto Sobre la Renta)</h3>
+        <p><strong>¿Qué es?</strong> Es el impuesto sobre tus ingresos, que varía según tu nivel de renta.</p>
+        <p><strong>Tarifa progresiva:</strong> Desde 1.92% hasta 35% dependiendo de cuánto ganes.</p>
+        <p><strong>Deducciones:</strong> Puedes deducir gastos necesarios para generar ingresos.</p>
+      </div>
+
+      <div style="background: var(--bg-subtle); padding: 1.5rem; border-radius: 0.5rem; margin: 1.5rem 0; border-left: 4px solid var(--accent);">
+        <h3 style="margin-top: 0;">📌 Otros Impuestos Estatales</h3>
+        <p><strong>IEPS:</strong> Impuesto especial sobre gasolina, alcohol y tabaco.</p>
+        <p><strong>Tenencia:</strong> Pago anual sobre vehículos según su valor.</p>
+        <p><strong>Predial:</strong> Impuesto sobre propiedades inmuebles.</p>
+      </div>
+
+      <button type="button" class="secondary-button" onclick="hideTool('guide')" style="margin-top: 1.5rem;">← Panel de Herramientas</button>
+    </section>
+
+    <!-- HERRAMIENTA 2: SIMULADOR FISCAL -->
+    <section class="module-card" id="simulator-tool" style="display: none;">
+      <h2>🧮 Simulador Fiscal - Calcula tu ISR</h2>
+      <p>Ingresa tus datos y descubre automáticamente cuánto impuesto debes pagar.</p>
+      
+      <form id="simulatorForm" class="resource-form">
+        <label>
+          <strong>💰 Ingresos Anuales Brutos</strong>
+          <input type="number" id="annualIncome" placeholder="Ej: 500000" min="0" step="1000" />
+        </label>
+        <label>
+          <strong>📝 Régimen Fiscal</strong>
+          <select id="taxRegime">
+            <option value="general">Régimen General de Ley</option>
+            <option value="simplificado">Régimen Simplificado</option>
+            <option value="independiente">Personas Físicas Independientes</option>
+            <option value="salarios">Honorarios y Salarios</option>
+          </select>
+        </label>
+        <label>
+          <strong>📊 Gastos Deducibles</strong>
+          <input type="number" id="deductibleExpenses" placeholder="Ej: 100000" min="0" step="1000" />
+        </label>
+        <button type="submit" class="primary-button">📈 Calcular ISR</button>
+      </form>
+      <div class="result-box" id="simulatorResult"></div>
+
+      <button type="button" class="secondary-button" onclick="hideTool('simulator')" style="margin-top: 1.5rem;">← Panel de Herramientas</button>
+    </section>
+
+    <!-- HERRAMIENTA 3: FAQ -->
+    <section class="module-card" id="faq-tool" style="display: none;">
+      <h2>❓ Preguntas Frecuentes</h2>
+      <p>Las dudas más comunes de contribuyentes, resueltas.</p>
+
+      <div style="background: var(--bg-subtle); padding: 1.5rem; border-radius: 0.5rem; margin: 1.5rem 0;">
+        <h3 style="margin-top: 0;">¿Cuándo debo dar de alta mi RFC?</h3>
+        <p>Debes solicitar tu RFC antes de iniciar actividades económicas. Lo tramitas ante el SAT con tu CURP y se emite en minutos de forma gratuita.</p>
+      </div>
+
+      <div style="background: var(--bg-subtle); padding: 1.5rem; border-radius: 0.5rem; margin: 1.5rem 0;">
+        <h3 style="margin-top: 0;">¿Qué comprobantes me puedo deducir?</h3>
+        <p>Facturas electrónicas (CFDI) de gastos necesarios para tu actividad: servicios, materiales, gasolina, etc. Deben estar expedidos a tu nombre y tener tu RFC.</p>
+      </div>
+
+      <div style="background: var(--bg-subtle); padding: 1.5rem; border-radius: 0.5rem; margin: 1.5rem 0;">
+        <h3 style="margin-top: 0;">¿Cada cuándo debo declararme ante el SAT?</h3>
+        <p>Anualmente en abril. Si estás obligado a llevar contabilidad, también debes presentar declaraciones mensuales o trimestrales del IVA según el régimen.</p>
+      </div>
+
+      <div style="background: var(--bg-subtle); padding: 1.5rem; border-radius: 0.5rem; margin: 1.5rem 0;">
+        <h3 style="margin-top: 0;">¿Qué pasa si no declaro a tiempo?</h3>
+        <p>Infracciones y recargos. Es importante cumplir en fecha: una declaración extemporánea acarrea penas del 5% al 25% sobre los impuestos omitidos.</p>
+      </div>
+
+      <button type="button" class="secondary-button" onclick="hideTool('faq')" style="margin-top: 1.5rem;">← Panel de Herramientas</button>
+    </section>
+
+    <!-- HERRAMIENTA 4: OBLIGACIONES -->
+    <section class="module-card" id="obligations-tool" style="display: none;">
+      <h2>📋 Mis Obligaciones por Tipo de Contribuyente</h2>
+      <p>Verifica exactamente qué obligaciones tienes según tu situación.</p>
+
+      <h3 style="color: var(--primary); margin-top: 2rem;">👤 Persona Física Independiente</h3>
+      <ul style="font-size: 1rem; line-height: 1.8;">
+        <li>✅ Solicitar y mantener RFC activo</li>
+        <li>✅ Tramitar autorización para emitir CFDI (Comprobantes Fiscales)</li>
+        <li>✅ Presentar declaración anual de ISR en abril</li>
+        <li>✅ Guardar comprobantes de ingresos y gastos</li>
+        <li>✅ Responder si el SAT solicita información</li>
+      </ul>
+
+      <h3 style="color: var(--success); margin-top: 2rem;">🏢 Persona Física con Negocio</h3>
+      <ul style="font-size: 1rem; line-height: 1.8;">
+        <li>✅ Todas las del Independiente, más:</li>
+        <li>✅ Declaraciones mensuales o trimestrales de IVA</li>
+        <li>✅ Llevar libros de contabilidad simplificada o completa</li>
+        <li>✅ Registrar proveedores en el SAT</li>
+        <li>✅ Mantener facturas electrónicas de todas las operaciones</li>
+      </ul>
+
+      <h3 style="color: var(--accent); margin-top: 2rem;">🏛️ Persona Moral (Empresa)</h3>
+      <ul style="font-size: 1rem; line-height: 1.8;">
+        <li>✅ Trámites constitutivos y registros</li>
+        <li>✅ Contabilidad completa auditable</li>
+        <li>✅ Declaraciones mensuales de IVA</li>
+        <li>✅ Declaración anual de ISR</li>
+        <li>✅ Estados Financieros anuales</li>
+        <li>✅ Control completo de ingresos y gastos</li>
+      </ul>
+
+      <button type="button" class="secondary-button" onclick="hideTool('obligations')" style="margin-top: 1.5rem;">← Panel de Herramientas</button>
+    </section>
+
+    <!-- HERRAMIENTA 5: TIPS -->
+    <section class="module-card" id="tips-tool" style="display: none;">
+      <h2>💡 Tips y Estrategias Fiscales</h2>
+      <p>Consejos prácticos para optimizar tu situación fiscal legalmente.</p>
+
+      <div style="background: linear-gradient(135deg, var(--primary) 0%, rgba(0, 82, 204, 0.1) 100%); padding: 1.5rem; border-radius: 0.5rem; margin: 1.5rem 0;">
+        <h3 style="margin-top: 0;">💼 Separa Impuestos por Mes</h3>
+        <p>Guarda el 30% de tus ingresos cada mes en una cuenta separada para cubrir impuestos. Así no te sorprenderá el pago anual.</p>
+      </div>
+
+      <div style="background: linear-gradient(135deg, var(--success) 0%, rgba(15, 118, 110, 0.1) 100%); padding: 1.5rem; border-radius: 0.5rem; margin: 1.5rem 0;">
+        <h3 style="margin-top: 0;">📄 Guarda Todos los Comprobantes</h3>
+        <p>Facturas, recibos, nómina. Conserva todo 5 años. Son tu respaldo ante auditoría y te permiten deducir gastos reales.</p>
+      </div>
+
+      <div style="background: linear-gradient(135deg, var(--accent) 0%, rgba(245, 158, 11, 0.1) 100%); padding: 1.5rem; border-radius: 0.5rem; margin: 1.5rem 0;">
+        <h3 style="margin-top: 0;">📅 Mantén tu Información Actualizada</h3>
+        <p>Cambios de domicilio, actividades o datos bancarios deben reportarse al SAT. Actualiza en línea en www.sat.gob.mx</p>
+      </div>
+
+      <button type="button" class="secondary-button" onclick="hideTool('tips')" style="margin-top: 1.5rem;">← Panel de Herramientas</button>
+    </section>
+
+    <!-- HERRAMIENTA 6: CALENDARIO FISCAL -->
+    <section class="module-card" id="calendar-tool" style="display: none;">
+      <h2>📅 Calendario Fiscal 2024</h2>
+      <p>Fechas importantes para cumplir con tus obligaciones fiscales sin atrasos.</p>
+
+      <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0;">
+        <thead>
+          <tr style="background: var(--primary); color: white;">
+            <th style="padding: 1rem; text-align: left; border: 1px solid var(--border);">Mes</th>
+            <th style="padding: 1rem; text-align: left; border: 1px solid var(--border);">Obligación</th>
+            <th style="padding: 1rem; text-align: left; border: 1px solid var(--border);">Fecha Límite</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 1rem; border: 1px solid var(--border);">Enero - Marzo</td>
+            <td style="padding: 1rem; border: 1px solid var(--border);">Declaración Anual ISR</td>
+            <td style="padding: 1rem; border: 1px solid var(--border); font-weight: bold; color: var(--primary);">30 de Abril</td>
+          </tr>
+          <tr style="background: var(--bg-subtle);">
+            <td style="padding: 1rem; border: 1px solid var(--border);">Mensual</td>
+            <td style="padding: 1rem; border: 1px solid var(--border);">Declaración de IVA</td>
+            <td style="padding: 1rem; border: 1px solid var(--border); font-weight: bold; color: var(--primary);">17 días del siguiente mes</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border: 1px solid var(--border);">Junio</td>
+            <td style="padding: 1rem; border: 1px solid var(--border);">Información de Proveedores</td>
+            <td style="padding: 1rem; border: 1px solid var(--border); font-weight: bold; color: var(--primary);">17 de Junio</td>
+          </tr>
+          <tr style="background: var(--bg-subtle);">
+            <td style="padding: 1rem; border: 1px solid var(--border);">Octubre</td>
+            <td style="padding: 1rem; border: 1px solid var(--border);">Aviso de Actualización de Datos</td>
+            <td style="padding: 1rem; border: 1px solid var(--border); font-weight: bold; color: var(--primary);">17 de Octubre</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem; border: 1px solid var(--border);">Anual</td>
+            <td style="padding: 1rem; border: 1px solid var(--border);">Conservación de Registros</td>
+            <td style="padding: 1rem; border: 1px solid var(--border); font-weight: bold; color: var(--accent);">5 años desde la fecha</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="button" class="secondary-button" onclick="hideTool('calendar')" style="margin-top: 1.5rem;">← Panel de Herramientas</button>
+    </section>
+
+  </main>
+
+  <!-- CHAT WIDGET -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+      <span>💬 Asistente Fiscal</span>
+      <button id="closeChat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="assistant-message">¡Hola! 👋 Estoy aquí para ayudarte con tus dudas fiscales, declaraciones, facturación y cumplimiento de obligaciones ante el SAT.</div>
+    </div>
+    <form id="assistantForm" class="chat-form">
+      <input type="text" id="assistantInput" placeholder="Pregunta sobre impuestos..." autocomplete="off" />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

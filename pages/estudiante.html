@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudiante | Aprende Contabilidad & Finanzas</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📊 Contaduría & Finanzas</div>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="estudiante.html">Estudiante</a>
+      <a href="#assistant" class="chat-link">💬 Asistente</a>
+      <a href="../pages/contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- PERFIL DE USUARIO -->
+  <div id="userProfile" style="background: var(--primary-light); padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: none;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <strong id="userEmail"></strong> | 👨‍🎓 Estudiante
+      </div>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <div id="progressBar" style="display: flex; align-items: center; gap: 0.5rem;">
+          <span>📈 Progreso:</span>
+          <div style="width: 100px; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+            <div id="progressFill" style="height: 100%; background: var(--success); width: 0%; transition: width 0.3s ease;"></div>
+          </div>
+          <span id="progressPercent">0%</span>
+        </div>
+        <button id="logoutBtn" style="background: var(--accent); color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Cerrar Sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-shell">
+    <!-- HERO SECTION DEL MÓDULO -->
+    <section class="page-hero">
+      <div>
+        <p class="eyebrow">📚 Módulo Estudiante</p>
+        <h1>Tu Panel de Aprendizaje</h1>
+        <p>Elige una herramienta para practicar contabilidad, resolver ejercicios, hacer tests o calcular impuestos. Todo está aquí en un solo lugar.</p>
+      </div>
+    </section>
+
+    <!-- DASHBOARD DE HERRAMIENTAS - SUBMENÚ PRINCIPAL -->
+    <section class="dashboard-menu">
+      <h2 style="text-align: center; margin-bottom: 2rem;">⚙️ Elige una herramienta</h2>
+      
+      <div class="tools-grid">
+        <!-- Herramienta 1: Tests Teóricos -->
+        <div class="tool-card" data-tool="quiz">
+          <div class="tool-icon">📝</div>
+          <h3>Tests Teóricos</h3>
+          <p>Responde preguntas y obtén retroalimentación automática. Refuerza conceptos clave de contabilidad.</p>
+          <button class="primary-button" onclick="showTool('quiz')">Abrir Test →</button>
+        </div>
+
+        <!-- Herramienta 2: Ejercicios Prácticos -->
+        <div class="tool-card" data-tool="practical">
+          <div class="tool-icon">🎮</div>
+          <h3>Ejercicios Prácticos</h3>
+          <p>Arrastra cuentas para clasificarlas en el balance general. Aprende jugando.</p>
+          <button class="primary-button" onclick="showTool('practical')">Abrir Ejercicios →</button>
+        </div>
+
+        <!-- Herramienta 3: Simulador Fiscal -->
+        <div class="tool-card" data-tool="simulator">
+          <div class="tool-icon">🧮</div>
+          <h3>Simulador Fiscal</h3>
+          <p>Calcula impuestos realistas según ingresos y gastos. Aprende cómo funciona ISR.</p>
+          <button class="primary-button" onclick="showTool('simulator')">Abrir Simulador →</button>
+        </div>
+
+        <!-- Herramienta 4: Recursos -->
+        <div class="tool-card" data-tool="resources">
+          <div class="tool-icon">📥</div>
+          <h3>Recursos</h3>
+          <p>Descarga resúmenes, mapas mentales y formatos para tu estudio.</p>
+          <button class="primary-button" onclick="showTool('resources')">Ver Recursos →</button>
+        </div>
+
+        <!-- Herramienta 5: Mi Progreso -->
+        <div class="tool-card" data-tool="progress">
+          <div class="tool-icon">📈</div>
+          <h3>Mi Progreso</h3>
+          <p>Visualiza tu desempeño, ranking y acepta desafíos diarios.</p>
+          <button class="primary-button" onclick="showTool('progress')">Ver Progreso →</button>
+        </div>
+
+        <!-- Herramienta 6: Conceptos -->
+        <div class="tool-card" data-tool="concepts">
+          <div class="tool-icon">📚</div>
+          <h3>Repaso de Conceptos</h3>
+          <p>Revisa definiciones clave sobre balance general, impuestos y contabilidad.</p>
+          <button class="primary-button" onclick="showTool('concepts')">Repasar →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DINÁMICA DONDE SE CARGAN LAS HERRAMIENTAS -->
+    <div id="tool-container" style="display: none;">
+      <!-- Aquí se cargarán dinámicamente las herramientas -->
+    </div>
+
+    <!-- HERRAMIENTA 1: TESTS TEÓRICOS (HIDDEN POR DEFECTO) -->
+    <section class="module-card" id="quiz-tool" style="display: none;">
+      <h2>📝 Evaluación Interactiva</h2>
+      <p>Responde todas las preguntas y obtén tu calificación con explicaciones detalladas.</p>
+      <form id="quizForm" class="quiz-form">
+        <!-- Se llenarán dinámicamente con tests.js -->
+      </form>
+      <div class="result-box" id="quizResult"></div>
+    </section>
+
+    <!-- HERRAMIENTA 2: EJERCICIOS PRÁCTICOS (HIDDEN POR DEFECTO) -->
+    <section class="module-card" id="practical-tool" style="display: none;">
+      <h2>🎮 Ejercicio Práctico: Balance General</h2>
+      <p>Arrastra las cuentas a su lugar correcto. Clasifica bien y obtén puntos.</p>
+      <div class="drag-grid">
+        <div class="drag-panel">
+          <h3>💳 Cuentas Disponibles</h3>
+          <div class="drag-item" draggable="true" id="item-1">💰 Caja</div>
+          <div class="drag-item" draggable="true" id="item-2">📤 Proveedores</div>
+          <div class="drag-item" draggable="true" id="item-3">🏛️ Capital</div>
+          <div class="drag-item" draggable="true" id="item-4">👥 Clientes</div>
+        </div>
+        <div class="drop-panel">
+          <h3>📊 Activo</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Arrastra BIENES aquí</p>
+          <div class="drop-zone" data-answer="item-1"></div>
+          <div class="drop-zone" data-answer="item-4"></div>
+        </div>
+        <div class="drop-panel">
+          <h3>💵 Pasivo y Capital</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Arrastra DEUDAS aquí</p>
+          <div class="drop-zone" data-answer="item-2"></div>
+          <div class="drop-zone" data-answer="item-3"></div>
+        </div>
+      </div>
+      <button id="checkDrag" class="secondary-button">🔍 Validar Ejercicio</button>
+      <button type="button" class="secondary-button" onclick="hideTool('practical')" style="margin-left: 1rem;">← Volver al Panel</button>
+      <div class="result-box" id="dragResult"></div>
+    </section>
+
+    <!-- HERRAMIENTA 3: SIMULADOR FISCAL (HIDDEN POR DEFECTO) -->
+    <section class="module-card" id="simulator-tool" style="display: none;">
+      <h2>🧮 Simulador Fiscal</h2>
+      <p>Calcula tu impuesto estimado. Ingresa ingresos y gastos deducibles para ver el resultado.</p>
+      <form id="simulatorForm" class="simulator-form">
+        <label>
+          <strong>💵 Ingresos Anuales (MXN)</strong>
+          <input type="number" id="income" min="0" step="100" value="120000" />
+        </label>
+        <label>
+          <strong>📉 Gastos Deducibles (MXN)</strong>
+          <input type="number" id="expenses" min="0" step="100" value="45000" />
+        </label>
+        <label>
+          <strong>📊 Tasa de Impuesto (%)</strong>
+          <input type="number" id="taxRate" min="0" max="100" step="0.5" value="30" />
+        </label>
+        <button type="submit" class="primary-button">🚀 Calcular</button>
+        <button type="button" class="secondary-button" onclick="hideTool('simulator')" style="margin-left: 1rem;">← Volver al Panel</button>
+      </form>
+      <div class="result-box" id="simulationResult"></div>
+    </section>
+
+    <!-- HERRAMIENTA 4: RECURSOS (HIDDEN POR DEFECTO) -->
+    <section class="module-card" id="resources-tool" style="display: none;">
+      <h2>📥 Recursos Descargables</h2>
+      <p>Accede a documentos de estudio listos para descargar.</p>
+      <ul class="resource-list">
+        <li>
+          <span><strong>📄 Resumen de Contabilidad Básica</strong></span>
+          <button class="link-button" data-file="Resumen_Contabilidad.txt">⬇️ Descargar</button>
+        </li>
+        <li>
+          <span><strong>🧠 Mapa Mental de Estados Financieros</strong></span>
+          <button class="link-button" data-file="MapaMental_EstadosFinancieros.txt">⬇️ Descargar</button>
+        </li>
+        <li>
+          <span><strong>📋 Formato de Ejercicio Práctico</strong></span>
+          <button class="link-button" data-file="Formato_Ejercicio.txt">⬇️ Descargar</button>
+        </li>
+      </ul>
+      <button type="button" class="secondary-button" onclick="hideTool('resources')" style="margin-top: 1rem;">← Volver al Panel</button>
+    </section>
+
+    <!-- HERRAMIENTA 5: MI PROGRESO (HIDDEN POR DEFECTO) -->
+    <section class="module-card" id="progress-tool" style="display: none;">
+      <h2>📈 Tu Progreso</h2>
+      <p>Visualiza tu desempeño actual y áreas de mejora basado en tus actividades reales.</p>
+      
+      <div class="progress-grid">
+        <div class="progress-card">
+          <h3>🎯 Puntaje Total</h3>
+          <p><strong style="font-size: 1.8rem; color: var(--primary);">0%</strong></p>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">en evaluaciones</p>
+        </div>
+        <div class="progress-card">
+          <h3>⭐ Nivel</h3>
+          <p><strong style="font-size: 1.8rem; color: var(--success);">Principiante</strong></p>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Contabilidad</p>
+        </div>
+        <div class="progress-card">
+          <h3>🔧 Mejora En</h3>
+          <p style="font-size: 0.9rem; margin: 0;">Conceptos básicos</p>
+        </div>
+      </div>
+
+      <div class="challenge-card">
+        <h3>🏆 Reto Diario</h3>
+        <p style="margin-bottom: 1.2rem;">Completa un test o ejercicio para ganar puntos y subir en el ranking.</p>
+        <button class="secondary-button" id="dailyChallenge">🚀 Ver Reto de Hoy</button>
+      </div>
+
+      <div class="ranking-card">
+        <h3>🥇 Top Estudiantes</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Ranking basado en promedio de calificaciones</p>
+        <ol>
+          <li><strong>María Rodríguez</strong> - <span style="color: var(--success); font-weight: 700;">98%</span></li>
+          <li><strong>Carlos Pérez</strong> - <span style="color: var(--success); font-weight: 700;">92%</span></li>
+          <li><strong>Ana Gómez</strong> - <span style="color: var(--success); font-weight: 700;">88%</span></li>
+        </ol>
+      </div>
+      
+      <button type="button" class="secondary-button" onclick="hideTool('progress')" style="margin-top: 1.5rem;">← Volver al Panel</button>
+    </section>
+
+    <!-- HERRAMIENTA 6: REPASO DE CONCEPTOS (HIDDEN POR DEFECTO) -->
+    <section class="module-card" id="concepts-tool" style="display: none;">
+      <h2>📚 Repaso de Conceptos Clave</h2>
+      <p>Revisa definiciones fundamentales para tu aprendizaje.</p>
+      
+      <div class="faq-item">
+        <h3>¿Qué es el Balance General?</h3>
+        <p>Es el estado financiero que muestra la posición patrimonial de una empresa en un momento específico. Fórmula: Activos = Pasivos + Capital.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Qué son Activos?</h3>
+        <p>Bienes y derechos de la empresa: caja, bancos, clientes, inventarios, propiedades, equipos. Todo lo que la empresa TIENE.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Qué son Pasivos?</h3>
+        <p>Obligaciones o deudas: proveedores, préstamos, impuestos por pagar. Todo lo que la empresa DEBE.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Qué es el Capital?</h3>
+        <p>Patrimonio de los propietarios: inversión inicial, utilidades acumuladas. Es lo que QUEDARÍA si pagamos todas las deudas.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Qué es ISR?</h3>
+        <p>Impuesto Sobre la Renta: Impuesto directo que grava el ingreso neto. Se calcula: (Ingresos - Gastos Deducibles) × Tasa.</p>
+      </div>
+
+      <button type="button" class="secondary-button" onclick="hideTool('concepts')" style="margin-top: 1rem;">← Volver al Panel</button>
+    </section>
+
+  </main>
+
+  <!-- CHAT WIDGET MEJORADO -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+      <span>💬 Asistente Inteligente</span>
+      <button id="closeChat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="assistant-message">¡Hola! 👋 Soy tu asistente especializado en contabilidad. Puedo ayudarte a entender conceptos, guiarte en ejercicios o responder preguntas sobre impuestos y prácticas.</div>
+    </div>
+    <form id="assistantForm" class="chat-form">
+      <input type="text" id="assistantInput" placeholder="Pregunta aquí..." autocomplete="off" />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/profile.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/tests.js"></script>
+  <script>
+    // ===== VERIFICACIÓN DE AUTENTICACIÓN =====
+    if (!checkAuthentication('estudiante')) {
+      // La función redirige automáticamente si no está autenticado
+    } else {
+      // Cargar datos del usuario en el UI
+      loadUserData();
+    }
+  </script>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
